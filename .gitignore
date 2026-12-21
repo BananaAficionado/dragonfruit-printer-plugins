@@ -1,0 +1,8 @@
+reference/
+target/
+*.dfplugin
+printers.json
+.DS_Store
+.signing-seed
+captures/
+printers.local.md

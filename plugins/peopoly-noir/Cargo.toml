@@ -1,0 +1,13 @@
+[package]
+name = "peopoly-noir"
+version = "0.1.1"
+edition = "2021"
+license = "MIT"
+description = "DragonFruit sideloaded plugin for the Peopoly Phenom Noir (legacy ChiTu UDP network sending)"
+
+[dependencies]
+dragonfruit-plugin-sdk = { version = "0.3.0", path = "../../reference/DragonFruit/rust/dragonfruit-plugin-sdk" }
+serde_json = "1.0.157"
+
+[dev-dependencies]
+dragonfruit-plugin-package = { path = "../../reference/DragonFruit/rust/dragonfruit-plugin-package" }

@@ -1,0 +1,21 @@
+[
+  {
+    "presetId": "community.peopoly-noir.phenom-noir",
+    "profileVersion": 1,
+    "manufacturer": "Peopoly",
+    "name": "Phenom Noir",
+    "hasCamera": false,
+    "pixelSize": { "x": 76.5, "y": 76.5 },
+    "buildVolumeMm": { "width": 293.76, "depth": 165.24, "height": 400 },
+    "display": {
+      "resolutionX": 3840,
+      "resolutionY": 2160,
+      "outputFormat": ".ctb",
+      "formatVersion": "v2",
+      "settingsMode": "simple",
+      "mirrorX": true,
+      "mirrorY": false
+    },
+    "networkSupport": "peopoly-noir"
+  }
+]

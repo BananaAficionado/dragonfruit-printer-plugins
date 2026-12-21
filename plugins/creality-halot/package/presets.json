@@ -1,0 +1,11 @@
+[
+  {
+    "presetId": "community.creality-halot.halot-sky",
+    "profileVersion": 1,
+    "manufacturer": "Creality",
+    "name": "Halot Sky",
+    "buildVolumeMm": { "width": 192, "depth": 120, "height": 200 },
+    "display": { "resolutionX": 3840, "resolutionY": 2400, "outputFormat": ".cxdlp" },
+    "networkSupport": "creality-halot"
+  }
+]
