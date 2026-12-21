@@ -32,9 +32,8 @@ A USB stick must be in the printer. Expect around 200 KB/s: about 8 minutes for 
 
 ## CTB version
 
-The preset writes CTB V2, the oldest version DragonFruit offers, as the safest guess
-for this firmware. It has not been confirmed on a printer. It can be changed in the
-printer profile.
+The preset writes CTB V2, the oldest version DragonFruit offers. A Noir on firmware
+V4.4.3 / F2.11 opens these files. It can be changed in the printer profile.
 
 ## Development
 
