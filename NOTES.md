@@ -172,11 +172,12 @@ The first (failed) capture was overwritten by this one; its findings are in the 
 - Read-only check on the real Noir through the plugin code passed: discover, connect,
   status (Idle), file list (empty: the stick has no .ctb files).
 - Job control is refused on purpose (commands not recorded).
-- Guesses to verify: CTB V2 for this firmware; mirrorX true (from Chitubox's LCD_mirror);
+- Guesses to verify: mirrorX true (from Chitubox's LCD_mirror);
   M27 wording while printing; resend behaviour; M28 error wording without a stick.
 - **Uploaded from DragonFruit 0.3.3 to the real Noir (2026-12-22):** discovery, connection
   test (Online, Idle) and Slice & Upload worked. A 435-layer ring arrived as `Body1.ctb`,
-  2,005,157 bytes, and the plugin's size check passed. Not opened on the printer or printed yet.
+  2,005,157 bytes, and the plugin's size check passed. The user then opened it on the
+  printer's print screen, so firmware F2.11 accepts CTB V2. Not printed yet.
 - That run used 0.1.0, whose upload dialog stayed on "Processing". After `upload` ends,
   DragonFruit polls `platesList` with `jobName` until the reply has `metadataReady: true`
   (and `matchedPlate`), for up to 10 minutes; `network.md` does not mention it. Fixed in

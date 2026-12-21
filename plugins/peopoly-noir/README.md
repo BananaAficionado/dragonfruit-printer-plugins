@@ -6,8 +6,8 @@ DragonFruit's built-in CTB encoder.
 
 **Status: early.** The protocol was recorded from Chitubox 1.9.5 and a real Phenom
 Noir (firmware V4.4.3-h4_LCDH). Automated tests run against a fake printer.
-Uploading from DragonFruit 0.3.3 to a real Noir works. Not yet verified: opening or
-printing a DragonFruit-sliced file on the printer.
+Uploading from DragonFruit 0.3.3 to a real Noir works. The file
+(CTB V2) also opens on the printer's print screen. Not yet verified: an actual print.
 
 ## What it does
 
