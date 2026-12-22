@@ -5,7 +5,8 @@ printers over the local network and shows their status. No Halot Box needed.
 
 **Status: early, test with care.** On a real Halot Sky (firmware V2.238.2), slicing in
 DragonFruit 0.3.3 and uploading work, and the printer's own check accepted the file. No file
-from this plugin has been printed yet. Start, pause and stop have been tested on a fake
+from this plugin has been printed yet. **Check the exposure on the printer's screen before printing:**
+ours showed 40 s initial exposure for a file set to 30 s, and we don't know why yet. Start, pause and stop have been tested on a fake
 printer only.
 
 ## After installing
