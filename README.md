@@ -9,7 +9,7 @@ Resin Alliance, Creality or Peopoly.
 |---|---|---|
 | Printer preset | Yes | Yes |
 | Find, connect, status | Works on a real printer | Works on a real printer |
-| Slice in DragonFruit | Yes, `.ctb` (opens on the printer, not printed yet) | **Not yet**: needs a `.cxdlp` encoder |
+| Slice in DragonFruit | Yes, `.ctb` (opens on the printer, not printed yet) | New, `.cxdlp`: matches a known-good file, not tried on a printer yet |
 | Send files | Works on a real printer | Tested on a fake printer only |
 | Start, pause, stop | Not supported: use the printer's screen | Tested on a fake printer only |
 

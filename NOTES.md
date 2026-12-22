@@ -73,7 +73,7 @@ handshake password. Options:
 - Host sends 512 KiB upload chunks; the plugin buffers them into the printer's 1 MiB frames.
 - `start` prints the file uploaded last in this session (Halot is filename-based; the
   panel sends `plateId`). Upload `end` returns `plateId: 1`.
-- Not done: `.cxdlp` encoder, Halot Sky preset, packaging. `pack` needs Windows,
+- Not done then: `.cxdlp` encoder (now done, see "Halot Sky file format"), all-platform packaging. `pack` needs Windows,
   macOS (universal) and Linux binaries in one package, so cross-compiling is needed.
 - Not yet checked on the real Sky: upload, `CHECK_DATA` value, start/pause/stop replies.
 
@@ -185,3 +185,37 @@ The first (failed) capture was overwritten by this one; its findings are in the 
 - Installing a package makes DragonFruit reload after a short countdown, which discards
   unsaved scene changes. Save first.
 - `reference/ctb-plugin`: shallow clone of df-plugin-ctb (MIT); offers V2-V5 and encrypted V3-V5.
+
+## Halot Sky file format (`.cxdlp`, `CXSW3DV2`), decoded 2026-12-22
+
+Worked out from bytes of one file (Lychee export, 454 layers) that the Sky had printed.
+`plugins/creality-halot/src/cxdlp.rs` rewrites that file byte for byte
+(`cargo run --release --example verify_sample -- <file>`). It is **not** the `.cxdlpv4`
+layout in ResinDeck. No UVtools code was used. Everything is big-endian.
+
+| Part | Content |
+|---|---|
+| Start | u32 length + `CXSW3DV2\0`, u16 version 2, u32 length + `CL-89\0` |
+| Size | u16 layers, u16 width 3840, u16 height 2400, 64 zero bytes |
+| Thumbnails | 116x116, 290x290, 290x290 RGB565, each followed by CR LF |
+| Text | bed width, bed depth, layer height (`192.00`, `120.00`, `0.050`): u32 byte length + UTF-16 |
+| Settings | 11 x u16: `3 1 30 6 7 1 7 1 1 255 255` in the sample |
+| Areas | u32 per layer: pixels in its largest connected region, diagonals joined; then CR LF |
+| Each layer | the same u32 area, u32 line count, 6-byte lines, CR LF |
+| Line | 13-bit first row, 13-bit last row (inclusive), 14-bit column, u8 gray |
+| End | u32 length + `CXSW3DV2\0`, then i32 checksum: XOR of all earlier bytes, each sign-extended |
+
+- Lines run by column, then by row. A change of gray starts a new line.
+- Settings read as: exposure s, wait before cure s, bottom exposure s, bottom layers, bottom
+  lift mm, bottom lift mm/s, lift mm, lift mm/s, retract mm/s, bottom light, light.
+  **This order is inferred from plausible values, not confirmed.** Bottom and normal lift are
+  equal in the sample, so the plugin writes one value to both.
+- Whole seconds only: the plugin refuses fractions instead of rounding exposure.
+- Not mirrored: the two different rings in the sample appear in the layers as seen from above.
+  Row 0 is the back of the plate, as in DragonFruit's default.
+- After a print the Sky reports empty settings in `GET_PRINT_STATUS`, so it cannot confirm them.
+- Host details: preview layers count from 1, and layers arrive through a shared-memory file
+  named in `DF_PLUGIN_RING`.
+- Status: 0.2.0 installs in DragonFruit 0.3.3 and its resin form and output format work.
+  Slicing was tested by driving the built plugin over DragonFruit's protocol, **not yet by
+  slicing in the app**. Nothing from it has been sent to or opened on the Sky.

@@ -1,5 +1,5 @@
 //! The built plugin binary, driven over stdio the way DragonFruit's host does:
-//! hello → ready, one network request, shutdown.
+//! hello → ready, a network request or a slice, shutdown.
 
 #[path = "support/fake_halot.rs"]
 #[allow(dead_code)]
@@ -7,8 +7,10 @@ mod fake_halot;
 
 use std::process::{Command, Stdio};
 
+use creality_halot::cxdlp::Reader;
 use dragonfruit_plugin_sdk::{
-    read_frame, write_frame, FrameKind, HostMessage, PluginMessage, Transport, PROTOCOL_VERSION,
+    encode_runs, init_ring, publish_slot, read_frame, write_frame, FrameKind, HostMessage, PluginMessage,
+    RingLayout, Run, SlotKind, Transport, PROTOCOL_VERSION,
 };
 use fake_halot::{Behaviour, FakeHalot};
 use serde_json::json;
@@ -48,7 +50,10 @@ fn handshakes_and_answers_status() {
     match recv(&mut stdout) {
         PluginMessage::Ready { plugin_id, capabilities, .. } => {
             assert_eq!(plugin_id, creality_halot::PLUGIN_ID);
-            assert_eq!(capabilities, vec![dragonfruit_plugin_sdk::Capability::NetworkOperations]);
+            assert_eq!(capabilities, vec![
+                dragonfruit_plugin_sdk::Capability::NetworkOperations,
+                dragonfruit_plugin_sdk::Capability::SlicerEncoder,
+            ]);
         }
         other => panic!("expected ready, got {other:?}"),
     }
@@ -63,6 +68,100 @@ fn handshakes_and_answers_status() {
             assert_eq!(body["stateText"], "Idle", "{body}");
         }
         other => panic!("expected networkResult, got {other:?}"),
+    }
+
+    send(&mut stdin, &HostMessage::Shutdown);
+    assert!(child.wait().unwrap().success());
+}
+
+/// A whole slice at the Halot Sky's resolution, with layers passed through shared memory
+/// as DragonFruit does, then a preview of the result.
+#[test]
+fn slices_through_shared_memory() {
+    const W: usize = 3840;
+    const H: usize = 2400;
+    let dir = tempfile::tempdir().unwrap();
+    let ring_path = dir.path().join("ring");
+    let layout = RingLayout::new(4, 1 << 20);
+    let file = std::fs::OpenOptions::new().read(true).write(true).create_new(true).open(&ring_path).unwrap();
+    file.set_len(layout.bytes_needed() as u64).unwrap();
+    // SAFETY: only this test and the plugin it starts use the file.
+    let mut ring = unsafe { memmap2::MmapMut::map_mut(&file) }.unwrap();
+    init_ring(&mut ring, layout).unwrap();
+
+    let mut child = Command::new(env!("CARGO_BIN_EXE_creality-halot"))
+        .env("DF_PLUGIN_RING", &ring_path)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()
+        .unwrap();
+    let mut stdin = child.stdin.take().unwrap();
+    let mut stdout = child.stdout.take().unwrap();
+    send(&mut stdin, &HostMessage::Hello {
+        proto: PROTOCOL_VERSION,
+        transport: Transport::Shm,
+        app_version: "0.3.3".into(),
+    });
+    assert!(matches!(recv(&mut stdout), PluginMessage::Ready { .. }));
+
+    // Each layer is a rectangle that moves, so a mix-up or a flip shows.
+    let images: Vec<Vec<u8>> = (0..6)
+        .map(|i| {
+            let mut img = vec![0u8; W * H];
+            for y in 100 + i * 50..900 {
+                img[y * W + 300..y * W + 700 + i * 400].fill(255 - i as u8);
+            }
+            img
+        })
+        .collect();
+    let metadata = json!({ "material": {
+        "normalExposureSec": 3, "bottomExposureSec": 30, "bottomLayerCount": 2,
+        "liftDistanceMm": 7, "liftSpeedMmMin": 60, "retractSpeedMmMin": 60
+    } });
+    send(&mut stdin, &HostMessage::EncodeBegin {
+        id: 1,
+        format: ".cxdlp".into(),
+        layers: images.len() as u32,
+        job: json!({
+            "source_width_px": W, "source_height_px": H, "build_width_mm": 192.0, "build_depth_mm": 120.0,
+            "layer_height_mm": 0.05, "metadata_json": metadata.to_string(),
+        }),
+    });
+    for (i, img) in images.iter().enumerate() {
+        let runs: Vec<Run> =
+            img.chunk_by(|a, b| a == b).map(|c| Run { length: c.len() as u32, value: c[0] }).collect();
+        let bytes = encode_runs(&runs);
+        let (index, slot) = (i as u32, i as u32 % 4);
+        publish_slot(&mut ring, &layout, slot, SlotKind::Rle, index, 0, &bytes, W as u32, H as u32).unwrap();
+        send(&mut stdin, &HostMessage::EncodeLayer {
+            id: 1, index, tank: 0, slot, kind: SlotKind::Rle, bytes: bytes.len() as u64,
+        });
+        loop {
+            match recv(&mut stdout) {
+                PluginMessage::SlotFree { slot: freed } => {
+                    assert_eq!(freed, slot);
+                    break;
+                }
+                PluginMessage::Progress { .. } => {}
+                other => panic!("expected slotFree, got {other:?}"),
+            }
+        }
+    }
+    let out = dir.path().join("out.cxdlp");
+    send(&mut stdin, &HostMessage::EncodeEnd { id: 1, output: out.display().to_string() });
+    let bytes = loop {
+        match recv(&mut stdout) {
+            PluginMessage::EncodeDone { bytes, .. } => break bytes,
+            PluginMessage::Progress { .. } => {}
+            other => panic!("expected encodeDone, got {other:?}"),
+        }
+    };
+    assert_eq!(bytes, std::fs::metadata(&out).unwrap().len());
+
+    let mut r = Reader::open(&out).unwrap();
+    assert_eq!(r.layers, images.len());
+    for (i, want) in images.iter().enumerate() {
+        assert!(&r.next_layer().unwrap() == want, "layer {i} changed");
     }
 
     send(&mut stdin, &HostMessage::Shutdown);

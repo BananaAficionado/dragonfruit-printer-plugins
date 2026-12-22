@@ -1,0 +1,196 @@
+{
+  "byOutput": {
+    ".cxdlp": {
+      "displayName": "Halot Sky Resin Settings",
+      "replacesDefaultMaterialSettings": true,
+      "tabs": [
+        {
+          "id": "general",
+          "title": "General",
+          "order": 10
+        }
+      ],
+      "sections": [
+        {
+          "id": "layers",
+          "title": "Layers",
+          "tabId": "general",
+          "order": 10
+        },
+        {
+          "id": "exposure",
+          "title": "Exposure",
+          "tabId": "general",
+          "order": 20
+        },
+        {
+          "id": "motion",
+          "title": "Motion",
+          "tabId": "general",
+          "order": 30
+        }
+      ],
+      "cards": [
+        {
+          "id": "layers",
+          "title": "Layers",
+          "tabId": "general",
+          "sectionId": "layers",
+          "order": 10
+        },
+        {
+          "id": "exposure",
+          "title": "Exposure",
+          "tabId": "general",
+          "sectionId": "exposure",
+          "order": 10
+        },
+        {
+          "id": "motion",
+          "title": "Motion",
+          "tabId": "general",
+          "sectionId": "motion",
+          "order": 10
+        }
+      ],
+      "fields": [
+        {
+          "key": "layerHeightMm",
+          "label": "Layer Thickness (mm)",
+          "kind": "number",
+          "defaultValue": 0.05,
+          "min": 0.01,
+          "max": 0.2,
+          "step": 0.01,
+          "placement": {
+            "tabId": "general",
+            "sectionId": "layers",
+            "cardId": "layers",
+            "order": 10
+          },
+          "metadataPath": "material.layerHeightMm",
+          "description": "Height of each layer."
+        },
+        {
+          "key": "bottomLayerCount",
+          "label": "Bottom Layers",
+          "kind": "integer",
+          "defaultValue": 6,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "placement": {
+            "tabId": "general",
+            "sectionId": "layers",
+            "cardId": "layers",
+            "order": 20
+          },
+          "metadataPath": "material.bottomLayerCount",
+          "description": "How many layers use the bottom exposure."
+        },
+        {
+          "key": "normalExposureSec",
+          "label": "Exposure (s)",
+          "kind": "integer",
+          "defaultValue": 3,
+          "min": 1,
+          "max": 120,
+          "step": 1,
+          "placement": {
+            "tabId": "general",
+            "sectionId": "exposure",
+            "cardId": "exposure",
+            "order": 10
+          },
+          "metadataPath": "material.normalExposureSec",
+          "description": "Whole seconds only: the Halot Sky's files cannot hold fractions."
+        },
+        {
+          "key": "bottomExposureSec",
+          "label": "Bottom Exposure (s)",
+          "kind": "integer",
+          "defaultValue": 30,
+          "min": 1,
+          "max": 300,
+          "step": 1,
+          "placement": {
+            "tabId": "general",
+            "sectionId": "exposure",
+            "cardId": "exposure",
+            "order": 20
+          },
+          "metadataPath": "material.bottomExposureSec",
+          "description": "Whole seconds only."
+        },
+        {
+          "key": "waitBeforeCureSec",
+          "label": "Wait Before Cure (s)",
+          "kind": "integer",
+          "defaultValue": 1,
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "placement": {
+            "tabId": "general",
+            "sectionId": "exposure",
+            "cardId": "exposure",
+            "order": 30
+          },
+          "metadataPath": "halot.waitBeforeCureSec",
+          "description": "Pause before the light turns on. Whole seconds only."
+        },
+        {
+          "key": "liftDistanceMm",
+          "label": "Lift Distance (mm)",
+          "kind": "integer",
+          "defaultValue": 7,
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "placement": {
+            "tabId": "general",
+            "sectionId": "motion",
+            "cardId": "motion",
+            "order": 10
+          },
+          "metadataPath": "material.liftDistanceMm",
+          "description": "Used for every layer, bottom layers included. Whole millimetres."
+        },
+        {
+          "key": "liftSpeedMmMin",
+          "label": "Lift Speed (mm/min)",
+          "kind": "number",
+          "defaultValue": 60,
+          "min": 60,
+          "max": 600,
+          "step": 60,
+          "placement": {
+            "tabId": "general",
+            "sectionId": "motion",
+            "cardId": "motion",
+            "order": 20
+          },
+          "metadataPath": "material.liftSpeedMmMin",
+          "description": "Used for every layer. Stored in steps of 60 mm/min and rounded down."
+        },
+        {
+          "key": "retractSpeedMmMin",
+          "label": "Retract Speed (mm/min)",
+          "kind": "number",
+          "defaultValue": 60,
+          "min": 60,
+          "max": 600,
+          "step": 60,
+          "placement": {
+            "tabId": "general",
+            "sectionId": "motion",
+            "cardId": "motion",
+            "order": 30
+          },
+          "metadataPath": "material.retractSpeedMmMin",
+          "description": "Stored in steps of 60 mm/min and rounded down."
+        }
+      ]
+    }
+  }
+}

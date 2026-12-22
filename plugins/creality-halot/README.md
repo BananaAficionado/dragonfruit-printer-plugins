@@ -3,10 +3,18 @@
 A sideloaded DragonFruit plugin that sends sliced jobs to Creality Halot resin
 printers over the local network and shows their status. No Halot Box needed.
 
-**Status: early work in progress. It cannot slice for the Halot yet:** the `.cxdlp`
-encoder is not written. Network operations are done and tested against a fake
-printer. Against a real Halot Sky (firmware V2.238.2) only connection and status have
-been checked; uploading and job control have not. The package includes a Halot Sky preset.
+**Status: early, test with care.** The `.cxdlp` encoder rewrites a file that a Halot Sky
+printed byte for byte, but no file sliced with it has been opened or printed on a printer
+yet. Against a real Halot Sky (firmware V2.238.2) only connection and status have been
+checked; uploading and job control have been tested on a fake printer only.
+
+## Resin settings
+
+The Halot Sky's files hold whole numbers only. Exposure must be whole seconds, so the
+"Standard 405nm" resin DragonFruit adds (2.5 s) is refused: create a new resin with **New**,
+which starts from 3 s, 30 s bottom exposure and 6 bottom layers, then tune it for yours.
+Lift distance rounds up to a whole millimetre and speeds round down to a multiple of
+60 mm/min. One lift setting covers every layer.
 
 ## What it does
 

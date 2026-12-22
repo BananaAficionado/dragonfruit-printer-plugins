@@ -39,8 +39,7 @@ fn main() {
     let binary_bytes = std::fs::read(&binary).expect("build first: cargo build --release");
 
     let key = pkg::signing_key_from_seed(seed(&root.join(".signing-seed")));
-    let presets: Vec<serde_json::Value> =
-        serde_json::from_str(&std::fs::read_to_string(root.join("package/presets.json")).unwrap()).unwrap();
+    let read = |name: &str| std::fs::read_to_string(root.join("package").join(name)).unwrap();
 
     let manifest = pkg::Manifest {
         format_version: pkg::FORMAT_VERSION,
@@ -49,11 +48,20 @@ fn main() {
         version: creality_halot::VERSION.to_string(),
         vendor: pkg::Vendor { name: "Community".to_string(), homepage: None },
         min_app_version: "0.3.3".to_string(),
-        capabilities: vec![pkg::Capability::NetworkOperations],
+        capabilities: vec![pkg::Capability::NetworkOperations, pkg::Capability::SlicerEncoder],
         entry: pkg::Entry { kind: pkg::EntryKind::Process, proto: pkg::PROTOCOL_VERSION, transport: pkg::Transport::Pipe },
         publisher: pkg::Publisher { key: pkg::publisher_key_for(&key) },
         payload: pkg::PayloadRef { sha256: String::new(), bytes: 0, seal: None },
-        formats: Vec::new(),
+        formats: vec![pkg::FormatDecl {
+            id: "cxdlp".to_string(),
+            extensions: vec![".cxdlp".to_string()],
+            display_name: Some("Creality Halot Sky (.cxdlp)".to_string()),
+            layers: Some(pkg::LayerKind::Rle),
+            requires_area_stats: false,
+            multi_tank: false,
+            format_versions: Vec::new(),
+            file_extension_from_version: false,
+        }],
         network: Some(pkg::NetworkDecl {
             plugin_id: creality_halot::PLUGIN_ID.to_string(),
             mode: "creality-halot".to_string(),
@@ -69,9 +77,9 @@ fn main() {
             }),
         }),
         file_types: Vec::new(),
-        printer_presets: presets,
+        printer_presets: serde_json::from_str(&read("presets.json")).unwrap(),
         material_templates: Vec::new(),
-        material_settings: Default::default(),
+        material_settings: serde_json::from_str(&read("material_settings.json")).unwrap(),
         job_metadata_payloads: Vec::new(),
     };
 
