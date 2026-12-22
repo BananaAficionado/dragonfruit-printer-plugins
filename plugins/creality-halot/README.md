@@ -8,6 +8,12 @@ printed byte for byte, but no file sliced with it has been opened or printed on 
 yet. Against a real Halot Sky (firmware V2.238.2) only connection and status have been
 checked; uploading and job control have been tested on a fake printer only.
 
+## After installing
+
+Save your scene, then quit and reopen DragonFruit before slicing. It only picks up new
+file formats before its first slice, so otherwise slicing sticks at 0% (the log says
+`unsupported output format: .cxdlp`).
+
 ## Resin settings
 
 The Halot Sky's files hold whole numbers only. Exposure must be whole seconds, so the

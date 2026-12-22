@@ -219,3 +219,7 @@ layout in ResinDeck. No UVtools code was used. Everything is big-endian.
 - Status: 0.2.0 installs in DragonFruit 0.3.3 and its resin form and output format work.
   Slicing was tested by driving the built plugin over DragonFruit's protocol, **not yet by
   slicing in the app**. Nothing from it has been sent to or opened on the Sky.
+- Found 2026-12-22 in DragonFruit 0.3.3: its encoder list freezes at the first slice. Installing
+  the plugin after that gives `unsupported output format: .cxdlp`, and the progress window stays
+  at 0% instead of showing the error. Quitting and reopening the app should fix it (documented
+  in DragonFruit's `docs/dev/plugins-sdk/encoders.md`).
