@@ -218,7 +218,10 @@ layout in ResinDeck. No UVtools code was used. Everything is big-endian.
   named in `DF_PLUGIN_RING`.
 - Status: 0.2.2 sliced a supported ring in DragonFruit 0.3.3 (435 layers, 3.3 s). The file has the
   expected settings and checksum, no swapped layers, and DragonFruit's layer preview reads it.
-  **It has not been opened or printed on the Sky**, and uploading to a real Sky is untested.
+  Uploading it from DragonFruit (12.4 MB, under 15 s) passed the Sky's `CHECK_DATA`, the dialog went
+  straight to "Ready to print", and the Sky stayed idle. **Not yet printed**, and the settings have
+  not been compared with the Sky's screen. DragonFruit names the upload after the model
+  (`Body1.cxdlp`), not after the saved file.
 - Found 2026-12-22 in DragonFruit 0.3.3: its encoder list freezes at the first slice. Installing
   the plugin after that gives `unsupported output format: .cxdlp`, and the progress window stays
   at 0% instead of showing the error. Quitting and reopening the app fixes it (documented
