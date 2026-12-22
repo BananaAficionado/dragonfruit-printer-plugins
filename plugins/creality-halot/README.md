@@ -4,7 +4,7 @@ A sideloaded DragonFruit plugin that sends sliced jobs to Creality Halot resin
 printers over the local network and shows their status. No Halot Box needed.
 
 **Status: early, test with care.** The `.cxdlp` encoder rewrites a file that a Halot Sky
-printed byte for byte, but no file sliced with it has been opened or printed on a printer
+printed byte for byte, and slicing works in DragonFruit 0.3.3, but no file sliced with it has been opened or printed on a printer
 yet. Against a real Halot Sky (firmware V2.238.2) only connection and status have been
 checked; uploading and job control have been tested on a fake printer only.
 

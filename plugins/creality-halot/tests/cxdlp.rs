@@ -146,5 +146,8 @@ fn incomplete_jobs_fail() {
     let short = runs(&[255; 50]);
     let layer = |index, bytes| LayerRef { index, tank: 0, kind: SlotKind::Rle, width: 0, height: 0, bytes };
     assert!(e.layer(layer(0, &short)).is_err(), "short layer");
-    assert!(e.layer(layer(3, &short)).is_err(), "out of order");
+    assert!(e.layer(layer(3, &short)).is_err(), "beyond the last layer");
+    let full = runs(&vec![255; W * H]);
+    e.layer(layer(0, &full)).unwrap();
+    assert!(e.layer(layer(0, &full)).is_err(), "sent twice");
 }

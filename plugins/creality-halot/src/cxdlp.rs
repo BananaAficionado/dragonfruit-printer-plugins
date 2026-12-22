@@ -204,8 +204,19 @@ pub struct Writer {
     header: Header,
     thumbnails: [Vec<u8>; 3],
     raster: Rasteriser,
+    /// Packed layers in the order they arrived.
     spool: BufWriter<File>,
-    areas: Vec<u32>,
+    spooled: u64,
+    /// By layer number.
+    layers: Vec<Option<Spooled>>,
+}
+
+/// Where a packed layer sits in the spool.
+#[derive(Clone, Copy)]
+struct Spooled {
+    area: u32,
+    offset: u64,
+    bytes: u64,
 }
 
 impl Writer {
@@ -216,14 +227,28 @@ impl Writer {
             return Err(format!("the Halot file format cannot hold a {w} x {h} screen"));
         }
         let spool = BufWriter::new(tempfile::tempfile().map_err(|e| format!("temporary file: {e}"))?);
-        Ok(Self { raster: Rasteriser::new(w, h), header, thumbnails, spool, areas: Vec::new() })
+        Ok(Self { raster: Rasteriser::new(w, h), header, thumbnails, spool, spooled: 0, layers: Vec::new() })
     }
 
     /// Adds a layer given as row-major `(length, gray)` runs covering the whole screen.
-    pub fn layer(&mut self, runs: impl Iterator<Item = (usize, u8)>) -> Result<(), String> {
+    ///
+    /// Layers may come in any order: DragonFruit smooths them on several threads and sends
+    /// each when it is ready, although its SDK guide says they arrive in order.
+    pub fn layer(&mut self, index: usize, runs: impl Iterator<Item = (usize, u8)>) -> Result<(), String> {
+        if index >= u16::MAX as usize {
+            return Err("too many layers (the limit is 65535)".into());
+        }
+        if self.layers.len() <= index {
+            self.layers.resize(index + 1, None);
+        }
+        if self.layers[index].is_some() {
+            return Err(format!("layer {index} arrived twice"));
+        }
         let lines = self.raster.lines(runs)?;
         let area = largest_area(&lines);
-        self.areas.push(area);
+        let bytes = 8 + 6 * lines.len() as u64 + 2;
+        self.layers[index] = Some(Spooled { area, offset: self.spooled, bytes });
+        self.spooled += bytes;
         let mut write = || -> std::io::Result<()> {
             self.spool.write_all(&area.to_be_bytes())?;
             self.spool.write_all(&(lines.len() as u32).to_be_bytes())?;
@@ -236,7 +261,13 @@ impl Writer {
     }
 
     pub fn finish(mut self, out: impl Write) -> Result<u64, String> {
-        let layers = u16::try_from(self.areas.len()).map_err(|_| "too many layers (the limit is 65535)")?;
+        let stored = self
+            .layers
+            .iter()
+            .enumerate()
+            .map(|(i, l)| l.ok_or_else(|| format!("layer {i} is missing")))
+            .collect::<Result<Vec<_>, _>>()?;
+        let layers = u16::try_from(stored.len()).map_err(|_| "too many layers (the limit is 65535)")?;
         let mut w = Xor { inner: BufWriter::new(out), xor: 0, bytes: 0 };
         let mut write = || -> std::io::Result<()> {
             let h = &self.header;
@@ -267,14 +298,19 @@ impl Writer {
             ] {
                 w.write_all(&v.to_be_bytes())?;
             }
-            for area in &self.areas {
-                w.write_all(&area.to_be_bytes())?;
+            for layer in &stored {
+                w.write_all(&layer.area.to_be_bytes())?;
             }
             w.write_all(b"\r\n")?;
             self.spool.flush()?;
             let spool = self.spool.get_mut();
-            spool.seek(SeekFrom::Start(0))?;
-            std::io::copy(spool, &mut w)?;
+            let mut packed = Vec::new();
+            for layer in &stored {
+                spool.seek(SeekFrom::Start(layer.offset))?;
+                packed.resize(layer.bytes as usize, 0);
+                spool.read_exact(&mut packed)?;
+                w.write_all(&packed)?;
+            }
             write_sized(&mut w, MAGIC)?;
             // XOR of every byte so far, sign-extended to 32 bits.
             let checksum = w.xor as i8 as i32;
@@ -546,16 +582,17 @@ impl Encoder for CxdlpEncoder {
         if layer.kind != SlotKind::Rle {
             return Err("expected run-length layers".into());
         }
-        if layer.index as usize != w.areas.len() {
-            return Err(format!("layer {} arrived out of order", layer.index));
+        if layer.index >= self.expected {
+            return Err(format!("layer {} of {}", layer.index, self.expected));
         }
-        w.layer(Runs::new(layer.bytes)?.map(|r| (r.length as usize, r.value)))
+        w.layer(layer.index as usize, Runs::new(layer.bytes)?.map(|r| (r.length as usize, r.value)))
     }
 
     fn finish(&mut self, output: &Path) -> Result<u64, String> {
         let w = self.writer.take().ok_or("finish before begin")?;
-        if w.areas.len() != self.expected as usize {
-            return Err(format!("got {} of {} layers", w.areas.len(), self.expected));
+        let got = w.layers.iter().flatten().count();
+        if got != self.expected as usize {
+            return Err(format!("got {got} of {} layers", self.expected));
         }
         let file = File::create(output).map_err(|e| format!("{}: {e}", output.display()))?;
         w.finish(file)

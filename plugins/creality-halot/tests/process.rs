@@ -127,11 +127,13 @@ fn slices_through_shared_memory() {
             "layer_height_mm": 0.05, "metadata_json": metadata.to_string(),
         }),
     });
-    for (i, img) in images.iter().enumerate() {
+    // DragonFruit sends layers as its threads finish them, so not in order.
+    for (n, i) in [2, 0, 1, 5, 3, 4].into_iter().enumerate() {
+        let img = &images[i];
         let runs: Vec<Run> =
             img.chunk_by(|a, b| a == b).map(|c| Run { length: c.len() as u32, value: c[0] }).collect();
         let bytes = encode_runs(&runs);
-        let (index, slot) = (i as u32, i as u32 % 4);
+        let (index, slot) = (i as u32, n as u32 % 4);
         publish_slot(&mut ring, &layout, slot, SlotKind::Rle, index, 0, &bytes, W as u32, H as u32).unwrap();
         send(&mut stdin, &HostMessage::EncodeLayer {
             id: 1, index, tank: 0, slot, kind: SlotKind::Rle, bytes: bytes.len() as u64,

@@ -10,9 +10,9 @@ fn main() {
     println!("{} layers, {:?}", r.layers, r.header);
     let mut w = Writer::new(r.header.clone(), r.thumbnails.clone()).expect("writer");
     let start = std::time::Instant::now();
-    for _ in 0..r.layers {
+    for i in 0..r.layers {
         let img = r.next_layer().expect("layer");
-        w.layer(img.chunk_by(|a, b| a == b).map(|c| (c.len(), c[0]))).expect("encode");
+        w.layer(i, img.chunk_by(|a, b| a == b).map(|c| (c.len(), c[0]))).expect("encode");
     }
     let mut out = Vec::new();
     w.finish(&mut out).expect("finish");

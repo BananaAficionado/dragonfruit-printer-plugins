@@ -216,10 +216,13 @@ layout in ResinDeck. No UVtools code was used. Everything is big-endian.
 - After a print the Sky reports empty settings in `GET_PRINT_STATUS`, so it cannot confirm them.
 - Host details: preview layers count from 1, and layers arrive through a shared-memory file
   named in `DF_PLUGIN_RING`.
-- Status: 0.2.0 installs in DragonFruit 0.3.3 and its resin form and output format work.
-  Slicing was tested by driving the built plugin over DragonFruit's protocol, **not yet by
-  slicing in the app**. Nothing from it has been sent to or opened on the Sky.
+- Status: 0.2.2 sliced a supported ring in DragonFruit 0.3.3 (435 layers, 3.3 s). The file has the
+  expected settings and checksum, no swapped layers, and DragonFruit's layer preview reads it.
+  **It has not been opened or printed on the Sky**, and uploading to a real Sky is untested.
 - Found 2026-12-22 in DragonFruit 0.3.3: its encoder list freezes at the first slice. Installing
   the plugin after that gives `unsupported output format: .cxdlp`, and the progress window stays
-  at 0% instead of showing the error. Quitting and reopening the app should fix it (documented
+  at 0% instead of showing the error. Quitting and reopening the app fixes it (documented
   in DragonFruit's `docs/dev/plugins-sdk/encoders.md`).
+- Worth reporting upstream: with 3DAA smoothing, layers reach a sideloaded encoder in the order its
+  threads finish them, though `encoders.md` says "Layers arrive in index order, once each". 0.2.2
+  accepts any order. Also, after a failed slice the progress window stays open and Cancel does nothing.
