@@ -221,8 +221,8 @@ layout in ResinDeck. No UVtools code was used. Everything is big-endian.
   Uploading it from DragonFruit (12.4 MB, under 15 s) passed the Sky's `CHECK_DATA`, the dialog went
   straight to "Ready to print", and the Sky stayed idle. **Not yet printed.** The Sky's screen showed 3 s
   normal but **40 s** initial exposure, though the file holds 30 and no 40 anywhere in its settings.
-  Those are the Sky's own values, not the file's (see "Printer pictures and the Sky's 40 s"). DragonFruit names the upload after the model
-  (`Body1.cxdlp`), not after the saved file.
+  Those are the Sky's own values, not the file's (see "Printer pictures and the Sky's 40 s"). (An earlier version of
+  this note said the upload arrived as `Body1.cxdlp`. It did not: see "File names and releases".)
 - Found 2026-12-22 in DragonFruit 0.3.3: its encoder list freezes at the first slice. Installing
   the plugin after that gives `unsupported output format: .cxdlp`, and the progress window stays
   at 0% instead of showing the error. Quitting and reopening the app fixes it (documented
@@ -245,3 +245,19 @@ layout in ResinDeck. No UVtools code was used. Everything is big-endian.
   (`4 2 25 5 9 3 8 1 6 255 255`) also showed 3 s and 40 s. The screen's exposure does not come from
   the file. So these readings neither confirm nor disprove the inferred order of the settings.
   Not known: whether a print follows the screen or the file, and where the Sky keeps its values.
+
+## File names and releases (2026-12-24)
+
+- DragonFruit's `upload` sends the job's name in `path` **without an extension**; `sourcePath` is a
+  temporary `dragonfruit-slice-<nanoseconds>.<ext>`. Halot versions before 0.3.0 only accepted a
+  `path` ending in `.cxdlp`, so the Sky got the temporary name. The test sent an extension, which
+  hid it. Fixed in 0.3.0; not yet sent to the real Sky. The Noir plugin was always right.
+- The job's name is the plate's name, else the first visible model's. Plugins never get the scene's name.
+- How others ship: Open Resin Alliance plugins (`df-plugin-*`) and the third-party ones on GitHub are
+  source built into DragonFruit, with no releases. No other `.dfplugin` download was found. The SDK
+  says a package must hold a Windows, a universal macOS and a Linux (musl) program.
+- `.github/workflows/build.yml` tests and builds those three. To release: raise the versions, push, then
+  `gh run download <run> --dir <folder>`, arrange as `<folder>/{windows,macos,linux}/<program>` for each
+  plugin, run `cargo run --example pack_local -- <folder>`, and attach the result to a GitHub pre-release.
+  Signing happens on the owner's computer. Losing `.signing-seed` means users must remove the
+  plugin before they can update, so keep a private backup.

@@ -48,7 +48,8 @@ fn upload(ops: &HalotOps, host: &str, path: &PathBuf) -> Result<Value, (u16, Val
     let total = std::fs::metadata(path).unwrap().len();
     let (code, begin) = call(ops, json!({
         "operation": "upload", "phase": "begin", "host": host,
-        "path": path.file_name().unwrap().to_str().unwrap(),
+        // DragonFruit sends the job's name without its extension.
+        "path": path.file_stem().unwrap().to_str().unwrap(),
         "sourcePath": path.to_str().unwrap(), "totalBytes": total, "profileId": "p1",
     }));
     if code != 200 {
@@ -142,6 +143,23 @@ fn uploads_uncompressed_in_one_mib_frames() {
     assert_eq!(start["key"], "-307ee63f");
     assert_eq!(start["key"], file_key((-0x307ee63f_i32).to_le_bytes()));
     assert_eq!(start["size"], r.data.len().to_string());
+}
+
+#[test]
+fn the_printer_shows_the_job_name_not_the_temporary_file() {
+    let f = fake(Behaviour::default());
+    let ops = ops();
+    let path = sample_file("dragonfruit-slice-1766000000000000000.cxdlp", 1000);
+    for (job, shown) in [("Four_rings", "Four_rings.cxdlp"), ("size 18.5", "size_18.5.cxdlp")] {
+        let (code, begin) = call(&ops, json!({
+            "operation": "upload", "phase": "begin", "host": f.host(), "path": job,
+            "sourcePath": path.to_str().unwrap(), "totalBytes": 1000, "profileId": "p1",
+        }));
+        assert_eq!(code, 200, "{begin}");
+        assert_eq!(f.rec.lock().unwrap().start_file.as_ref().unwrap()["filename"], shown);
+        let id = begin["uploadId"].as_str().unwrap();
+        assert_eq!(call(&ops, json!({ "operation": "upload", "phase": "cancel", "uploadId": id })).0, 200);
+    }
 }
 
 #[test]

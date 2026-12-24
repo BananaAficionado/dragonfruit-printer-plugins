@@ -206,14 +206,7 @@ impl HalotOps {
     fn upload_begin(&self, req: &Value) -> Reply {
         let Some((name, addr)) = target(req) else { return err(400, "upload needs host") };
         let Some(source) = get_str(req, "sourcePath") else { return err(400, "upload begin needs sourcePath") };
-        let filename = [get_str(req, "path"), Some(source)]
-            .into_iter()
-            .flatten()
-            .filter_map(|p| Path::new(p).file_name().and_then(|n| n.to_str()))
-            .find(|n| n.to_ascii_lowercase().contains(".cxdlp"))
-            .or_else(|| Path::new(source).file_name().and_then(|n| n.to_str()))
-            .unwrap_or("dragonfruit.cxdlp")
-            .to_string();
+        let filename = safe_name(get_str(req, "path").unwrap_or(source));
 
         let mut file = match File::open(source) {
             Ok(f) => f,
@@ -541,6 +534,20 @@ fn local_ipv4() -> Option<Ipv4Addr> {
         IpAddr::V4(ip) if !ip.is_loopback() && !ip.is_unspecified() => Some(ip),
         _ => None,
     }
+}
+
+/// The name shown on the printer. DragonFruit sends the job's name in `path`, without an
+/// extension; `sourcePath` is only a temporary `dragonfruit-slice-<time>.cxdlp`.
+fn safe_name(raw: &str) -> String {
+    let base = Path::new(raw).file_name().and_then(|n| n.to_str()).unwrap_or("");
+    let stem = if base.to_ascii_lowercase().ends_with(".cxdlp") { &base[..base.len() - 6] } else { base };
+    let stem: String = stem
+        .chars()
+        .map(|c| if c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.') { c } else { '_' })
+        .take(56)
+        .collect();
+    let stem = stem.trim_matches('.');
+    format!("{}.cxdlp", if stem.is_empty() { "dragonfruit" } else { stem })
 }
 
 #[cfg(test)]

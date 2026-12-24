@@ -15,6 +15,11 @@ use dragonfruit_plugin_sdk::{
 use fake_halot::{Behaviour, FakeHalot};
 use serde_json::json;
 
+/// The built plugin, or the one named in `DF_PLUGIN_BIN` (used to test a packaged binary).
+fn plugin_binary() -> std::ffi::OsString {
+    std::env::var_os("DF_PLUGIN_BIN").unwrap_or_else(|| env!("CARGO_BIN_EXE_creality-halot").into())
+}
+
 fn send<W: std::io::Write>(w: &mut W, msg: &HostMessage) {
     write_frame(w, FrameKind::Json, &serde_json::to_vec(msg).unwrap()).unwrap();
     w.flush().unwrap();
@@ -33,7 +38,7 @@ fn handshakes_and_answers_status() {
     let config = dir.join("printers.json");
     std::fs::write(&config, json!({ "passwords": { "*": "secret1" } }).to_string()).unwrap();
 
-    let mut child = Command::new(env!("CARGO_BIN_EXE_creality-halot"))
+    let mut child = Command::new(plugin_binary())
         .env("DF_HALOT_CONFIG", &config)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
@@ -89,7 +94,7 @@ fn slices_through_shared_memory() {
     let mut ring = unsafe { memmap2::MmapMut::map_mut(&file) }.unwrap();
     init_ring(&mut ring, layout).unwrap();
 
-    let mut child = Command::new(env!("CARGO_BIN_EXE_creality-halot"))
+    let mut child = Command::new(plugin_binary())
         .env("DF_PLUGIN_RING", &ring_path)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())

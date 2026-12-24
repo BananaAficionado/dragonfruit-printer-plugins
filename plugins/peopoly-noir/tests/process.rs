@@ -13,6 +13,11 @@ use dragonfruit_plugin_sdk::{
 use fake_noir::{Behaviour, FakeNoir};
 use serde_json::json;
 
+/// The built plugin, or the one named in `DF_PLUGIN_BIN` (used to test a packaged binary).
+fn plugin_binary() -> std::ffi::OsString {
+    std::env::var_os("DF_PLUGIN_BIN").unwrap_or_else(|| env!("CARGO_BIN_EXE_peopoly-noir").into())
+}
+
 fn send<W: std::io::Write>(w: &mut W, msg: &HostMessage) {
     write_frame(w, FrameKind::Json, &serde_json::to_vec(msg).unwrap()).unwrap();
     w.flush().unwrap();
@@ -27,7 +32,7 @@ fn recv<R: std::io::Read>(r: &mut R) -> PluginMessage {
 fn handshakes_and_answers_status() {
     let fake = FakeNoir::start(Behaviour::default());
 
-    let mut child = Command::new(env!("CARGO_BIN_EXE_peopoly-noir"))
+    let mut child = Command::new(plugin_binary())
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .spawn()

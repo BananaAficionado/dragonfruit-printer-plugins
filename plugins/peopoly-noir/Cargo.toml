@@ -1,6 +1,6 @@
 [package]
 name = "peopoly-noir"
-version = "0.1.2"
+version = "0.2.0"
 edition = "2021"
 license = "MIT"
 description = "DragonFruit sideloaded plugin for the Peopoly Phenom Noir (legacy ChiTu UDP network sending)"

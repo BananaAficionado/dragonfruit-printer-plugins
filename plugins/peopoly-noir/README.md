@@ -40,6 +40,8 @@ Safeguards:
 - Sends only CTB files, and never replaces a file on the stick (`part_2.ctb`).
 - Sends no other command while a file is being transferred.
 
+The file is named after the plate, or after the first model if the plate has no name.
+
 A USB stick must be in the printer. Expect around 200 KB/s: about 8 minutes for 100 MB.
 
 ## CTB version

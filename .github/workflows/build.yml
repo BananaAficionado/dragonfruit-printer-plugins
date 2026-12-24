@@ -1,0 +1,55 @@
+# Tests both plugins on Windows, macOS and Linux and builds the programs that go in the
+# release packages. Packages are signed by hand afterwards: the signing key is never here.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    paths: ["plugins/**", "setup.sh", ".github/workflows/build.yml"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        plugin: [creality-halot, peopoly-noir]
+        platform: [windows, macos, linux]
+        include:
+          - { platform: windows, os: windows-latest, targets: x86_64-pc-windows-msvc }
+          - { platform: macos, os: macos-latest, targets: "aarch64-apple-darwin x86_64-apple-darwin" }
+          - { platform: linux, os: ubuntu-latest, targets: x86_64-unknown-linux-musl }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: plugins/${{ matrix.plugin }}
+    env:
+      # Runs without the Microsoft C++ runtime being installed.
+      RUSTFLAGS: ${{ matrix.platform == 'windows' && '-C target-feature=+crt-static' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./setup.sh
+        working-directory: .
+      - run: rustup toolchain install stable --profile minimal && rustup default stable && rustup target add ${{ matrix.targets }}
+      - run: cargo test --locked
+      - run: for t in ${{ matrix.targets }}; do cargo build --locked --release --target "$t"; done
+      - name: Collect
+        run: |
+          mkdir -p dist
+          case ${{ matrix.platform }} in
+            windows) cp target/x86_64-pc-windows-msvc/release/${{ matrix.plugin }}.exe dist/ ;;
+            macos) lipo -create -output dist/${{ matrix.plugin }} target/*-apple-darwin/release/${{ matrix.plugin }} ;;
+            linux) cp target/x86_64-unknown-linux-musl/release/${{ matrix.plugin }} dist/ ;;
+          esac
+          ls -l dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.plugin }}-${{ matrix.platform }}
+          path: plugins/${{ matrix.plugin }}/dist/
+          if-no-files-found: error

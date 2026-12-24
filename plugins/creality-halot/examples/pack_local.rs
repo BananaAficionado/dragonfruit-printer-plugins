@@ -1,10 +1,10 @@
-//! Builds a `.dfplugin` for this computer's platform only, for local testing.
+//! Builds the `.dfplugin` package.
 //!
-//! DragonFruit runs `bin/<its own platform>/…` from a package, so a one-platform
-//! package installs fine on that platform. Release packages need all three (the
-//! SDK's reference packer insists on it).
+//! For this computer only:
+//!     cargo build --release && cargo run --example pack_local
 //!
-//! cargo build --release && cargo run --example pack_local
+//! For release, from a folder holding `windows/`, `macos/` and `linux/` builds:
+//!     cargo run --example pack_local -- <folder>
 //!
 //! The signing seed is created once in `.signing-seed` (gitignored) and reused, because
 //! DragonFruit pins a plugin's publisher key on first import.
@@ -34,9 +34,11 @@ fn seed(path: &Path) -> [u8; 32] {
 
 fn main() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
-    let exe = if cfg!(windows) { "creality-halot.exe" } else { "creality-halot" };
-    let binary = root.join("target/release").join(exe);
-    let binary_bytes = std::fs::read(&binary).expect("build first: cargo build --release");
+    let exe = |platform: &str| if platform == "windows" { "creality-halot.exe" } else { "creality-halot" };
+    let binaries: Vec<(&str, std::path::PathBuf)> = match std::env::args().nth(1) {
+        Some(dir) => ["windows", "macos", "linux"].map(|p| (p, Path::new(&dir).join(p).join(exe(p)))).to_vec(),
+        None => vec![(platform(), root.join("target/release").join(exe(platform())))],
+    };
 
     let key = pkg::signing_key_from_seed(seed(&root.join(".signing-seed")));
     let read = |name: &str| std::fs::read_to_string(root.join("package").join(name)).unwrap();
@@ -44,9 +46,9 @@ fn main() {
     let manifest = pkg::Manifest {
         format_version: pkg::FORMAT_VERSION,
         id: creality_halot::PLUGIN_ID.to_string(),
-        name: "Creality Halot".to_string(),
+        name: "Creality Halot (beta)".to_string(),
         version: creality_halot::VERSION.to_string(),
-        vendor: pkg::Vendor { name: "Community".to_string(), homepage: None },
+        vendor: pkg::Vendor { name: "Community".to_string(), homepage: Some("https://github.com/BananaAficionado/dragonfruit-printer-plugins".to_string()) },
         min_app_version: "0.3.3".to_string(),
         capabilities: vec![pkg::Capability::NetworkOperations, pkg::Capability::SlicerEncoder],
         entry: pkg::Entry { kind: pkg::EntryKind::Process, proto: pkg::PROTOCOL_VERSION, transport: pkg::Transport::Pipe },
@@ -84,13 +86,17 @@ fn main() {
     };
 
     let mut files = BTreeMap::new();
-    files.insert(format!("bin/{}/{exe}", platform()), binary_bytes);
+    for (platform, path) in &binaries {
+        let bytes = std::fs::read(path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
+        files.insert(format!("bin/{platform}/{}", exe(platform)), bytes);
+    }
     files.insert("README.md".to_string(), std::fs::read(root.join("README.md")).unwrap());
     files.insert("assets/halot-sky.png".to_string(), std::fs::read(root.join("package/assets/halot-sky.png")).unwrap());
     let payload = pkg::build_payload_zip(&files).expect("payload");
     let bytes = pkg::build_package(&manifest, &payload, None, [0u8; 24], [0u8; 16], &key).expect("package");
 
-    let out = root.join(format!("creality-halot-{}-{}.dfplugin", creality_halot::VERSION, platform()));
+    let suffix = if binaries.len() == 3 { String::new() } else { format!("-{}-only", platform()) };
+    let out = root.join(format!("creality-halot-{}{suffix}.dfplugin", creality_halot::VERSION));
     std::fs::write(&out, &bytes).unwrap();
     let inspected = pkg::inspect(&bytes).expect("inspect own package");
     println!("wrote {}", out.display());

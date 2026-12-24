@@ -16,6 +16,12 @@ Save your scene, then quit and reopen DragonFruit before slicing. It only picks 
 file formats before its first slice, so otherwise slicing sticks at 0% (the log says
 `unsupported output format: .cxdlp`).
 
+## File names
+
+The file on the printer is named after the plate, or after the first model if the plate has no name
+(the pencil next to "Plate 1" sets it). Versions before 0.3.0 showed `dragonfruit-slice-` and a long number instead.
+Sending the same name twice has not been tested on a real printer: it may replace the first file.
+
 ## Resin settings
 
 The Halot Sky's files hold whole numbers only. Exposure must be whole seconds, so the
