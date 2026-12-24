@@ -23,6 +23,18 @@ which starts from 3 s, 30 s bottom exposure and 6 bottom layers, then tune it fo
 Lift distance rounds up to a whole millimetre and speeds round down to a multiple of
 60 mm/min. One lift setting covers every layer.
 
+## Printers
+
+| Printer | State |
+|---|---|
+| Halot Sky (CL-89) | Slicing and uploading work. Not printed yet. |
+| Halot Lite (CL-89L) | Not supported yet. Best candidate: same resolution and build size, but files name the printer model and this plugin always writes `CL-89`. |
+| Halot One, One Pro, One Plus, Sky Plus, Max, Ray | Not supported yet. Probably the same `.cxdlp` family. Each needs a preset, its model code and a test file. |
+| Mage, Mage Pro, Play, R6, X1, Sky 2025 | Cannot be sliced for: they use `.cxdlpv4`, a different format. |
+
+The network code is not tied to the Sky. ResinDeck tested the same protocol on a Halot R6;
+no other model has been tried with this plugin.
+
 ## What it does
 
 | DragonFruit operation | Halot command |
@@ -58,6 +70,12 @@ Lift distance rounds up to a whole millimetre and speeds round down to a multipl
 
 DragonFruit's network panels have no password field for plugin network modes,
 which is why this lives in a file.
+
+## Printer picture
+
+`art/halot-sky.svg` is an original drawing, not a manufacturer image. After changing it, run
+`rsvg-convert art/halot-sky.svg -o package/assets/halot-sky.png` and raise `profileVersion` in
+`package/presets.json`, so existing profiles offer **Update Printer**.
 
 ## Development
 

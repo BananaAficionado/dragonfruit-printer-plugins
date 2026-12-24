@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1040" width="640" height="1040">
+<!-- Original illustration for this plugin (MIT). Not a manufacturer image. -->
+<defs>
+<linearGradient id="body" x2="1"><stop offset="0" stop-color="#6a7078"/><stop offset=".06" stop-color="#555b63"/><stop offset=".9" stop-color="#484d55"/><stop offset="1" stop-color="#33373d"/></linearGradient>
+<linearGradient id="back" y2="1" x2="0"><stop offset="0" stop-color="#ff9a35"/><stop offset="1" stop-color="#c8640f"/></linearGradient>
+<linearGradient id="rail" x2="1"><stop offset="0" stop-color="#8a4710"/><stop offset=".4" stop-color="#f09a45"/><stop offset="1" stop-color="#7a3d0c"/></linearGradient>
+<linearGradient id="plate" y2="1" x2="0"><stop offset="0" stop-color="#ffc07a"/><stop offset="1" stop-color="#b9661c"/></linearGradient>
+<linearGradient id="gl" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="panel" y2="1" x2="0"><stop offset="0" stop-color="#2c3036"/><stop offset="1" stop-color="#202328"/></linearGradient>
+</defs>
+<rect x="24" y="1004" width="54" height="30" rx="7" fill="#17191c"/><rect x="562" y="1004" width="54" height="30" rx="7" fill="#17191c"/>
+<!-- lid -->
+<rect x="6" y="6" width="628" height="688" rx="14" fill="#a9540f"/>
+<rect x="26" y="26" width="588" height="660" rx="6" fill="url(#back)"/>
+<rect x="48" y="232" width="544" height="440" fill="#4d2a0d"/>
+<rect x="176" y="40" width="288" height="632" fill="#2f1a09"/>
+<rect x="222" y="150" width="30" height="510" fill="url(#rail)"/><rect x="388" y="150" width="30" height="510" fill="url(#rail)"/>
+<rect x="311" y="60" width="18" height="600" fill="url(#rail)"/>
+<circle cx="237" cy="420" r="4" fill="#1c1006"/><circle cx="237" cy="500" r="4" fill="#1c1006"/><circle cx="237" cy="580" r="4" fill="#1c1006"/><circle cx="237" cy="640" r="4" fill="#1c1006"/><circle cx="403" cy="420" r="4" fill="#1c1006"/><circle cx="403" cy="500" r="4" fill="#1c1006"/><circle cx="403" cy="580" r="4" fill="#1c1006"/><circle cx="403" cy="640" r="4" fill="#1c1006"/>
+<!-- arm and plate -->
+<rect x="206" y="196" width="228" height="120" rx="8" fill="#7b410f"/><rect x="222" y="208" width="196" height="96" rx="6" fill="#a35a1a"/>
+<circle cx="236" cy="222" r="6" fill="#1c1006"/><circle cx="236" cy="290" r="6" fill="#1c1006"/><circle cx="404" cy="222" r="6" fill="#1c1006"/><circle cx="404" cy="290" r="6" fill="#1c1006"/>
+<rect x="284" y="236" width="72" height="120" rx="6" fill="#d98a3c"/><circle cx="320" cy="230" r="26" fill="#2a1808"/><circle cx="320" cy="230" r="14" fill="#8a4a14"/>
+<rect x="150" y="350" width="340" height="30" rx="4" fill="url(#plate)"/><path d="M150 378H490L474 400H166Z" fill="#8f4b12"/>
+<!-- vat -->
+<rect x="60" y="616" width="520" height="62" rx="6" fill="#241508"/><rect x="60" y="616" width="520" height="8" rx="4" fill="#9a5418"/>
+<circle cx="96" cy="642" r="15" fill="#c97527"/><circle cx="544" cy="642" r="15" fill="#c97527"/>
+<path d="M26 26H250L90 686H26Z" fill="url(#gl)"/><rect x="600" y="30" width="8" height="650" fill="#ffd09a" opacity=".45"/>
+<rect x="6" y="6" width="628" height="12" rx="6" fill="#ffbd78" opacity=".8"/>
+<path d="M226 694L244 652Q250 640 264 640H376Q390 640 396 652L414 694Z" fill="#1d1f23"/>
+<!-- base -->
+<rect x="6" y="694" width="628" height="318" rx="12" fill="url(#body)"/><rect x="6" y="694" width="628" height="14" fill="#1b1d20"/>
+<rect x="6" y="708" width="628" height="3" fill="#8b929b"/>
+<rect x="362" y="711" width="190" height="301" fill="url(#panel)"/><rect x="360" y="711" width="2" height="301" fill="#7a818a"/><rect x="552" y="711" width="2" height="301" fill="#7a818a"/>
+<rect x="386" y="738" width="142" height="238" rx="8" fill="#0c1016" stroke="#454b54" stroke-width="2"/>
+<rect x="424" y="754" width="66" height="8" rx="4" fill="#4cc3dc"/>
+<g fill="#1d2a38"><rect x="400" y="782" width="52" height="56" rx="8"/><rect x="462" y="782" width="52" height="56" rx="8"/><rect x="400" y="848" width="52" height="56" rx="8"/><rect x="462" y="848" width="52" height="56" rx="8"/></g>
+<g fill="none" stroke="#7fd3ee" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M419 798L436 810L419 822Z"/><circle cx="488" cy="810" r="11"/><path d="M414 888H438M426 862V880M418 873L426 881L434 873"/><path d="M476 868H500M476 876H500M476 884H492"/></g>
+<rect x="400" y="922" width="114" height="6" rx="3" fill="#35506a"/><rect x="400" y="938" width="80" height="6" rx="3" fill="#2a3d50"/>
+<text x="42" y="774" font-family="Helvetica Neue,Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="1.5" fill="#eceff2">HALOT-SKY</text>
+</svg>

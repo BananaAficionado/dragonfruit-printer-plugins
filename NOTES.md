@@ -231,3 +231,14 @@ layout in ResinDeck. No UVtools code was used. Everything is big-endian.
 - Worth reporting upstream: with 3DAA smoothing, layers reach a sideloaded encoder in the order its
   threads finish them, though `encoders.md` says "Layers arrive in index order, once each". 0.2.2
   accepts any order. Also, after a failed slice the progress window stays open and Cancel does nothing.
+
+## Printer pictures and the Sky's 40 s (2026-12-24)
+
+- Halot 0.2.3 and Noir 0.1.2 add original drawings as printer pictures. Installed in DragonFruit
+  0.3.3: both show on the printer cards after **Update Printer** (existing profiles do not change
+  until then). No other profile field changed.
+- Restoring an autosaved scene uses up the autosave. Installing a second plugin straight after
+  loses the scene unless it is saved, so save a copy first.
+- Chitubox 1.9.5's profiles for the Halot One, One Plus and Lite default to 3 s normal and 40 s
+  bottom exposure, the same pair the Sky showed for our 3 s / 30 s file. This suggests the Sky
+  shows its own defaults, but the settings test file has not been read on the printer yet.

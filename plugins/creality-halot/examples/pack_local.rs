@@ -86,6 +86,7 @@ fn main() {
     let mut files = BTreeMap::new();
     files.insert(format!("bin/{}/{exe}", platform()), binary_bytes);
     files.insert("README.md".to_string(), std::fs::read(root.join("README.md")).unwrap());
+    files.insert("assets/halot-sky.png".to_string(), std::fs::read(root.join("package/assets/halot-sky.png")).unwrap());
     let payload = pkg::build_payload_zip(&files).expect("payload");
     let bytes = pkg::build_package(&manifest, &payload, None, [0u8; 24], [0u8; 16], &key).expect("package");
 

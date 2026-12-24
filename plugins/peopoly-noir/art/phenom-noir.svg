@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1130" width="640" height="1130">
+<!-- Original illustration for this plugin (MIT). Not a manufacturer image. -->
+<defs>
+<linearGradient id="body" x2="1"><stop offset="0" stop-color="#61656c"/><stop offset=".05" stop-color="#45484e"/><stop offset=".9" stop-color="#3a3d42"/><stop offset="1" stop-color="#282a2e"/></linearGradient>
+<linearGradient id="in" x2="1"><stop offset="0" stop-color="#160a03"/><stop offset=".5" stop-color="#2c1405"/><stop offset="1" stop-color="#3a1606"/></linearGradient>
+<linearGradient id="rail" x2="1"><stop offset="0" stop-color="#6b2d08"/><stop offset=".45" stop-color="#e07a24"/><stop offset="1" stop-color="#5a2406"/></linearGradient>
+<linearGradient id="vat" x2="1"><stop offset="0" stop-color="#e5630f"/><stop offset="1" stop-color="#ffa347"/></linearGradient>
+<linearGradient id="gl" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="w"><rect x="82" y="118" width="444" height="640" rx="24"/></clipPath>
+</defs>
+<rect x="60" y="1096" width="56" height="28" rx="7" fill="#17181a"/><rect x="524" y="1096" width="56" height="28" rx="7" fill="#17181a"/>
+<g fill="#26282c" stroke="#5a5e65" stroke-width="2"><rect x="3" y="116" width="22" height="56" rx="5"/><rect x="3" y="410" width="22" height="56" rx="5"/><rect x="3" y="706" width="22" height="56" rx="5"/></g>
+<rect x="14" y="6" width="614" height="1096" rx="24" fill="url(#body)" stroke="#70757d" stroke-width="2"/>
+<path d="M15 54V30Q15 7 38 7H604Q627 7 627 30V54Z" fill="#1e2023"/><rect x="15" y="54" width="612" height="3" fill="#7a7f87"/>
+<text x="600" y="41" text-anchor="end" font-family="Helvetica Neue,Arial,sans-serif" font-size="29" font-weight="700" font-style="italic" letter-spacing="2" fill="#eceff2">NOIR</text>
+<text x="46" y="40" font-family="Helvetica Neue,Arial,sans-serif" font-size="24" font-weight="500" letter-spacing="4" fill="#c9cdd2">PHENOM</text>
+<!-- window -->
+<rect x="76" y="112" width="456" height="652" rx="28" fill="#1a1b1e"/>
+<g clip-path="url(#w)"><rect x="82" y="118" width="444" height="640" fill="url(#in)"/>
+<rect x="238" y="118" width="150" height="640" fill="#4a1f07"/><rect x="250" y="118" width="26" height="600" fill="url(#rail)"/><rect x="350" y="118" width="26" height="600" fill="url(#rail)"/><rect x="306" y="118" width="14" height="600" fill="url(#rail)"/>
+<circle cx="263" cy="150" r="4" fill="#1c1006"/><circle cx="263" cy="210" r="4" fill="#1c1006"/><circle cx="263" cy="520" r="4" fill="#1c1006"/><circle cx="263" cy="590" r="4" fill="#1c1006"/><circle cx="263" cy="660" r="4" fill="#1c1006"/><circle cx="363" cy="150" r="4" fill="#1c1006"/><circle cx="363" cy="210" r="4" fill="#1c1006"/><circle cx="363" cy="520" r="4" fill="#1c1006"/><circle cx="363" cy="590" r="4" fill="#1c1006"/><circle cx="363" cy="660" r="4" fill="#1c1006"/>
+<rect x="230" y="264" width="166" height="92" rx="8" fill="#29130a" stroke="#8b430f" stroke-width="3"/>
+<circle cx="313" cy="318" r="22" fill="#a85314"/><rect x="306" y="318" width="14" height="40" fill="#e08a3a"/>
+<rect x="262" y="352" width="102" height="62" rx="5" fill="#f59a45"/><rect x="262" y="352" width="102" height="12" rx="5" fill="#ffc487"/>
+<rect x="118" y="412" width="390" height="18" rx="4" fill="#ffb465"/><path d="M118 428H508L496 442H130Z" fill="#a14f12"/>
+<rect x="82" y="702" width="444" height="60" fill="url(#vat)"/><rect x="82" y="702" width="444" height="7" fill="#ffd09a"/>
+<path d="M82 118H290L150 758H82Z" fill="url(#gl)"/></g>
+<rect x="82" y="118" width="444" height="640" rx="24" fill="none" stroke="#7b8088" stroke-width="2" opacity=".6"/>
+<!-- handle -->
+<rect x="550" y="362" width="56" height="142" rx="9" fill="#141517" stroke="#6a6f77" stroke-width="2"/><rect x="566" y="380" width="24" height="106" rx="6" fill="#2c2f33"/>
+<!-- base -->
+<rect x="15" y="818" width="612" height="10" fill="#141517"/><rect x="15" y="828" width="612" height="2" fill="#767b83"/>
+<rect x="238" y="930" width="164" height="96" rx="9" fill="#0b0f22" stroke="#555a63" stroke-width="3"/><rect x="248" y="940" width="144" height="76" rx="4" fill="#142454"/>
+<g fill="none" stroke="#7cc4ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M264 966L282 978L264 990Z"/><circle cx="320" cy="978" r="12"/><path d="M358 968H378M358 978H378M358 988H370"/></g>
+</svg>

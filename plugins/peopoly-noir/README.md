@@ -9,6 +9,18 @@ Noir (firmware V4.4.3-h4_LCDH). Automated tests run against a fake printer.
 Uploading from DragonFruit 0.3.3 to a real Noir works. The file
 (CTB V2) also opens on the printer's print screen. Not yet verified: an actual print.
 
+## Printers
+
+| Printer | State |
+|---|---|
+| Phenom Noir | Slicing and uploading work. Not printed yet. |
+| Phenom, Phenom L, Phenom XXL | Not supported yet. Good candidates: ChiTu boards, CTB files and 3840x2160 screens. Each needs a preset with its own build size and a test. |
+| Phenom Prime | Not supported yet. Also a ChiTu board, with a 5448x3064 screen. |
+| Phenom Forge, XXL V2 | Not expected to work: they use a different (Vlare) board. |
+
+The network code only checks that a file is CTB, so it may work with other older ChiTu boards.
+None has been tried.
+
 ## What it does
 
 | DragonFruit operation | Printer command |
@@ -34,6 +46,12 @@ A USB stick must be in the printer. Expect around 200 KB/s: about 8 minutes for 
 
 The preset writes CTB V2, the oldest version DragonFruit offers. A Noir on firmware
 V4.4.3 / F2.11 opens these files. It can be changed in the printer profile.
+
+## Printer picture
+
+`art/phenom-noir.svg` is an original drawing, not a manufacturer image. After changing it, run
+`rsvg-convert art/phenom-noir.svg -o package/assets/phenom-noir.png` and raise `profileVersion` in
+`package/presets.json`, so existing profiles offer **Update Printer**.
 
 ## Development
 

@@ -1,7 +1,7 @@
 [
   {
     "presetId": "community.peopoly-noir.phenom-noir",
-    "profileVersion": 1,
+    "profileVersion": 2,
     "manufacturer": "Peopoly",
     "name": "Phenom Noir",
     "hasCamera": false,
@@ -16,6 +16,7 @@
       "mirrorX": true,
       "mirrorY": false
     },
-    "networkSupport": "peopoly-noir"
+    "networkSupport": "peopoly-noir",
+    "imageAssetPath": "phenom-noir.png"
   }
 ]
