@@ -5,8 +5,9 @@ printers over the local network and shows their status. No Halot Box needed.
 
 **Status: early, test with care.** On a real Halot Sky (firmware V2.238.2), slicing in
 DragonFruit 0.3.3 and uploading work, and the printer's own check accepted the file. No file
-from this plugin has been printed yet. **Check the exposure on the printer's screen before printing:**
-ours showed 40 s initial exposure for a file set to 30 s, and we don't know why yet. Start, pause and stop have been tested on a fake
+from this plugin has been printed yet. **Set the exposure on the printer's screen before printing:**
+the Sky showed 3 s and 40 s for two files with different exposures, so it does not show the
+file's values (see "Resin settings"). Start, pause and stop have been tested on a fake
 printer only.
 
 ## After installing
@@ -22,6 +23,11 @@ The Halot Sky's files hold whole numbers only. Exposure must be whole seconds, s
 which starts from 3 s, 30 s bottom exposure and 6 bottom layers, then tune it for yours.
 Lift distance rounds up to a whole millimetre and speeds round down to a multiple of
 60 mm/min. One lift setting covers every layer.
+
+**The Sky's screen does not show the file's exposure.** A file holding 4 s normal and 25 s bottom
+exposure still showed 3 s and 40 s. Assume it prints with what its screen shows, and set the
+exposure there. DragonFruit's values are still written to the file, but we have not
+confirmed that the printer uses any of them.
 
 ## Printers
 

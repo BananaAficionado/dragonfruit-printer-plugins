@@ -221,8 +221,7 @@ layout in ResinDeck. No UVtools code was used. Everything is big-endian.
   Uploading it from DragonFruit (12.4 MB, under 15 s) passed the Sky's `CHECK_DATA`, the dialog went
   straight to "Ready to print", and the Sky stayed idle. **Not yet printed.** The Sky's screen showed 3 s
   normal but **40 s** initial exposure, though the file holds 30 and no 40 anywhere in its settings.
-  Unresolved: the Sky may use its own stored settings, in which case the 3 s proves nothing either.
-  Next: view a file with a different value in every slot, and the Lychee ring, on the Sky. DragonFruit names the upload after the model
+  Those are the Sky's own values, not the file's (see "Printer pictures and the Sky's 40 s"). DragonFruit names the upload after the model
   (`Body1.cxdlp`), not after the saved file.
 - Found 2026-12-22 in DragonFruit 0.3.3: its encoder list freezes at the first slice. Installing
   the plugin after that gives `unsupported output format: .cxdlp`, and the progress window stays
@@ -241,4 +240,8 @@ layout in ResinDeck. No UVtools code was used. Everything is big-endian.
   loses the scene unless it is saved, so save a copy first.
 - Chitubox 1.9.5's profiles for the Halot One, One Plus and Lite default to 3 s normal and 40 s
   bottom exposure, the same pair the Sky showed for our 3 s / 30 s file. This suggests the Sky
-  shows its own defaults, but the settings test file has not been read on the printer yet.
+  shows its own defaults.
+- **Confirmed on the Sky (2026-12-24):** a file with a different value in every settings slot
+  (`4 2 25 5 9 3 8 1 6 255 255`) also showed 3 s and 40 s. The screen's exposure does not come from
+  the file. So these readings neither confirm nor disprove the inferred order of the settings.
+  Not known: whether a print follows the screen or the file, and where the Sky keeps its values.
